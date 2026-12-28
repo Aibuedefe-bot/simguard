@@ -1,0 +1,24 @@
+# Data: too large for git, download link goes in the README
+/data/
+
+# Papers: kept locally, not ours to republish
+skill/
+
+# Secrets
+.env
+
+# Python
+.venv*/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# MLflow runs
+mlruns/
+mlartifacts/
+mlflow.db
+
+
+# Trained models: rebuild with python -m src.models.train. The app needs the full one.
+/models/*
+!/models/full.joblib
