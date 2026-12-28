@@ -1,0 +1,34 @@
+seed: 42
+
+paths:
+  raw_csv: data/raw/telecom_sim_swap_dataset.csv
+  models: models
+
+target: Is_Fraud
+expected_rows: 500000
+expected_fraud: 5000
+
+split:
+  validation: 0.2
+  test: 0.2
+
+# Assumption, not measured: one missed fraud costs as much as this many false alarms.
+missed_fraud_cost: 50
+cost_sensitivity: [10, 50, 100]
+
+# Hold only when fraud is more likely than not. A judgement, not a tuned value.
+high_risk_probability: 0.5
+
+rules:
+  recent_swap_hours: 72
+  failed_otps: 3
+
+# Ties XGBoost on validation, so the simpler and easier to explain model wins.
+final_model: logistic_regression
+
+# Starting settings, not tuned.
+models:
+  logistic_regression: {max_iter: 1000, class_weight: balanced}
+  random_forest: {n_estimators: 100, max_depth: 10, min_samples_split: 5, class_weight: balanced}
+  xgboost: {n_estimators: 300, learning_rate: 0.05, max_depth: 6, subsample: 0.8, reg_lambda: 1}
+  lightgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, subsample: 0.8, subsample_freq: 1, reg_lambda: 1}

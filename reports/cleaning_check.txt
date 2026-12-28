@@ -1,0 +1,29 @@
+RAW: 500,000 rows, 5,000 fraud (1.00%)
+ok     expected 500,000 rows and 5,000 fraud
+ok     0 rows repeat once Customer_ID is ignored
+
+MISSING VALUES AND FRAUD (rates should match unless missingness leaks the label)
+ok     Last_Recharge_Value: 5,000 missing; fraud 1.06% if missing, 1.00% if present
+ok     Average_Recharge_Value_90D: 10,000 missing; fraud 1.00% if missing, 1.00% if present
+
+CONTRADICTIONS (rows, and fraud rate inside them)
+CHECK  SIM replaced within a year but 12-month count is 0: 332,063 (66.4%), fraud 0.22%
+CHECK  SIM replaced before the account existed: 6,034 (1.2%), fraud 0.00%
+CHECK  Device changed in 30 days but no IMEI change: 82,957 (16.6%), fraud 0.37%
+CHECK  More failed OTPs than OTPs sent: 11,611 (2.3%), fraud 0.05%
+CHECK  Beneficiary added in 24h but new beneficiary count is 0: 43,239 (8.6%), fraud 1.28%
+
+WHAT IQR OUTLIER REMOVAL WOULD DELETE (share of all fraud rows)
+ok     Hours_Since_SIM_Replacement: removes 2.8% of rows and 0.0% of fraud
+CHECK  SIM_Replacement_Count_12M: removes 1.1% of rows and 32.3% of fraud
+ok     Device_Change_Count_30D: removes 18.2% of rows and 17.6% of fraud
+CHECK  SMS_OTP_Count: removes 2.3% of rows and 96.9% of fraud
+CHECK  Failed_OTP_Attempts: removes 0.5% of rows and 39.5% of fraud
+CHECK  OTP_Request_Velocity: removes 2.0% of rows and 78.3% of fraud
+ok     Last_Recharge_Value: removes 6.2% of rows and 6.3% of fraud
+ok     Average_Recharge_Value_90D: removes 9.5% of rows and 9.4% of fraud
+ok     Recharge_Frequency_30D: removes 1.2% of rows and 1.2% of fraud
+CHECK  UPI_Transaction_Velocity: removes 0.7% of rows and 54.1% of fraud
+CHECK  UPI_Amount_Last_24H: removes 3.8% of rows and 85.0% of fraud
+CHECK  Beneficiary_Added_Last_24H: removes 10.3% of rows and 85.9% of fraud
+CHECK  New_Beneficiary_Count: removes 10.3% of rows and 87.2% of fraud
